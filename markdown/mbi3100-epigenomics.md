@@ -141,7 +141,7 @@ PCR amplification
 
 # Whole-genome bisulfite sequencing
 
-* WGBS offers higher resolution but can be very expensive.
+* WGBS offers single-base resolution but can be very expensive.
 * Following bisulfite treatment, nucleic acids are tagged with unique sequences prior to amplification and NGS library construction.
   * Tagging provides a means of removing amplification bias.
 * Sequencing enables direct measurement of methylation.
@@ -166,14 +166,50 @@ Image source: Morrison <i>et al.</i> (2023) <a href="https://academic.oup.com/bi
 
 ---
 
+### Whole-genome bisulfite sequencing
+# Mappers for WGBS
+
+* Bisulfite treatment introduces differences that make it difficult to map reads.
+* **Three-letter aligners** convert all `C` to `T` on forward strand, all `G` to `A` on reverse strand of reference, prior to mapping (*e.g.*, Bismark).
+* **Wildcard aligners** replace all `C` in reference with `Y` to match both `C` and `T` (*e.g.*, BSMAP)
+
+---
+
+### Whole-genome bisulfite sequencing
+# Differential methylation analysis
+
+* Compares methylation levels at each CpG site between two or more groups (*e.g.*, case-control).
+  * Differentially methylated cytosines (DMCs) can be identified by Fisher's exact test or the $\chi^2$ test (*e.g.*, MethylKit).
+* Clusters of DMCs in the genome can be grouped into a differentially-methylated region (DMR) if they meet specific criteria.
+  * Hidden Markov models can infer DMRs, where transition probabilities can account for the distance between adjacent DMCs (*e.g.*, ComMet, HMM-Fisher).
+
+
+---
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Crawford_Lake_conservation_area%2C_Ontario_%2810283941405%29.jpg" height="550px"/>
+
+<small>
+Image source: <a href="https://commons.wikimedia.org/wiki/File:Crawford_Lake_conservation_area,_Ontario_(10283941405).jpg">Crawford Lake Conservation Area, Ontario</a>.  Angus Chan (CC BY 2.0).
+</small>
+
+---
+
+
 # DNA methylation microarray
 
 * Following bisulfite conversion, sample undergoes amplification and fragmentation.
-* The [Inifinium MethylationEPIC](https://www.illumina.com/products/by-type/microarray-kits/infinium-methylation-epic.html) array covers 850K CpG sites in the human genome.
-  * Each probe consists of a 50-mer attached to a bead that fluoresceses on binding.
+* The amplicon is denatured and allowed to hybridize to probes on a chip.
+* Each probe consists of a 50-mer attached to a bead that fluoresces on binding.
   * Type I probes have methylated and unmethylated probe sequences per CpG.
   * Type II probes use only one sequence, occupying half as much space as a Type I.
-  * More recent (2022) EPICv2 array covers ~930K CpG sites in the human genome.
+
+---
+
+### DNA methylation microarray
+# Array types
+
+* The [Inifinium MethylationEPIC](https://www.illumina.com/products/by-type/microarray-kits/infinium-methylation-epic.html) array covers 850K CpG sites in the human genome.
+* More recent (2022) EPICv2 array covers ~930K CpG sites in the human genome.
 
 ---
 
@@ -187,3 +223,5 @@ Image source: Morrison <i>et al.</i> (2023) <a href="https://academic.oup.com/bi
 5. Analysis: Identify differentially methylated probes / regions. Pathway and network analysis.
 
 ---
+
+# Functional enrichment analysis
