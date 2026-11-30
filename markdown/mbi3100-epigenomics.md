@@ -187,3 +187,16 @@ Image source: Morrison <i>et al.</i> (2023) <a href="https://academic.oup.com/bi
 5. Analysis: Identify differentially methylated probes / regions. Pathway and network analysis.
 
 ---
+
+### Normalization
+
+---
+
+
+### Visualization
+
+
+---
+
+### Analysis
+# Pathway enrichment
