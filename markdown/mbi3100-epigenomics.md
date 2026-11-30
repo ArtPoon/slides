@@ -13,39 +13,35 @@
 * Genes are silenced by modifications known as **epigenetic marks**:
   * DNA methylation, histone modifications, and non-coding RNA
 
+
 ---
 
-### Epigenetic marks
-# DNA methylation
+# Environmental interactions
 
-* The most commonly studied type of epigenetic mark
-* Addition of a methyl group to a nucleotide to repress transcription.
-  * Can target adenine or cytosine, but cytosine methylation is more common.
-* 5-methylcytosine was first isolated in 1925 from *Mycobacterium tuberculosis* as a hypothetical determinent of pathogenesis.
+* In many cell types, epigenetic marks respond to environmental cues:
+  * *e.g.*, malnutrition, drug exposure, smoking and stress.
+* Cellular changes due to environmental factors are reflected as epigenetic changes.
 
 <div style="display: flex; align-items: center; justify-content: space-around;">
-<div style="flex: 1.2;">
-  <img src="/img/epicytosine.png" height="200px">
-</div>
-<div style="flex: 1; font-size: 14pt; font-weight: 500;">
-  Early observation of "epicytosine" from a paper chromatogram of DNA isolated from calf thymus (Hotchkiss, 1948).
-</div>
+  <div style="flex: 1;">
+    <img src="/img/identical-twins.png" height=200>
+  </div>
+  <div style="flex: 1; font-size: 14pt; font-weight: 500;">
+  "Although monozygotic twins are epigenetically indistinguishable during the early years of life, older [...] twins exhibited remarkable differences..."<br/>
+  Image source: Fraga <i>et al.</i> <a href="https://www.pnas.org/doi/abs/10.1073/pnas.0500398102">Proc Natl Acad Sci</a>.
+  </div>
 </div>
 
 ---
 
-### Epigenetic marks
-# DNA methylation
+# Epigenetic differences can be associated with disease
 
-* Cytosine methylation commonly occurs 
-* There are about 28 million CpG sites in the human genome clustered into "islands"
-
-* Strong inverse correlation with gene expression
-  * Viewed as the key that "locks in" a chromatin state
-![](https://upload.wikimedia.org/wikipedia/commons/5/54/DNAme_landscape.svg)
+* In first five years of human lifespan, the genome undergoes drastic hypermethylation that is concentrated in genes associated with development.
+  * Leukocytes undergo major epigenome remodeling, possibly an immunological "window of opportunity".
+* Epigenome-wide association studies (EWAS) have found associations between CpGs and breast cancer, chronic kidney disease, ischemic heart disease and diabetes.
 
 <small>
-Image source: https://commons.wikimedia.org/wiki/File:DNAme_landscape.svg
+Sources: Pia Campagna <i>et al.</i> (2021) <a href="https://link.springer.com/article/10.1186/s13148-021-01200-8">Clinical Epigenetics 13: 214</a>; Hillary <i>et al.</i> (2023) <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1004247">PLOS Medicine 20(7): e1004247</a>.
 </small>
 
 ---
@@ -79,38 +75,47 @@ Image source: Based on Rodriguez-Paredes and Esteller (2011).  <a href="https://
 # Non-coding RNA
 
 * 95% of the human genome is transcribed at some point, but only 2% is protein-coding.
-* Non-coding RNA (ncRNA) can:
-  * Activate and repress transcription
-  * Shape chromatin architecture by recruiting/interfering with epigenetic effectors.
+* Non-coding RNA (ncRNA) can induce epigenetic changes that:
+  * Activate and repress transcription, reshape chromatin architecture by recruiting/interfering with epigenetic effectors.
+* For example, microRNA (miR)-29s downregulate DNA methyltransferases (DNMT3A/B) that modulate tumour suppressor genes.
+  * Expression of DNMT3A is elevated in malignant tumours, and is a marker of poor prognosis for lung squamous cell carcinomas ([Fabbri *et al.* 2007](https://www.pnas.org/doi/full/10.1073/pnas.0707628104)). 
 
 ---
 
-# Environmental interactions
+### Epigenetic marks
+# DNA methylation
 
-* In many cell types, epigenetic marks respond to environmental cues:
-  * *e.g.*, malnutrition, drug exposure, smoking and stress.
-* Cellular changes due to environmental factors are reflected as epigenetic changes.
+* The most commonly studied type of epigenetic mark
+* Addition of a methyl group to a nucleotide to repress transcription.
+  * Can target adenine or cytosine, but cytosine methylation is more common.
+* 5-methylcytosine was first isolated in 1925 from *Mycobacterium tuberculosis* as a hypothetical determinent of pathogenesis.
 
 <div style="display: flex; align-items: center; justify-content: space-around;">
-  <div style="flex: 1;">
-    <img src="/img/identical-twins.png" height=200>
-  </div>
-  <div style="flex: 1; font-size: 14pt; font-weight: 500;">
-  "Although monozygotic twins are epigenetically indistinguishable during the early years of life, older [...] twins exhibited remarkable differences..."<br/>
-  Image source: Fraga <i>et al.</i> <a href="https://www.pnas.org/doi/abs/10.1073/pnas.0500398102">Proc Natl Acad Sci</a>.
-  </div>
+<div style="flex: 1.2;">
+  <img src="/img/epicytosine.png" height="200px">
+</div>
+<div style="flex: 1; font-size: 14pt; font-weight: 500;">
+  Early observation of "epicytosine" from a paper chromatogram of DNA isolated from calf thymus (Hotchkiss, 1948).
+</div>
 </div>
 
 ---
 
-# Epigenetic differences can be associated with disease
+### Epigenetic marks
+# DNA methylation
 
-* In first five years of human lifespan, the genome undergoes drastic hypermethylation that is concentrated in genes associated with development.
-  * Leukocytes undergo major epigenome remodeling, possibly an immunological "window of opportunity".
-* Epigenome-wide association studies (EWAS) have found associations between CpGs and breast cancer, chronic kidney disease, ischemic heart disease and diabetes.
+* Cytosine methylation commonly occurs in the context of CpG sites (~80%).
+  * `p` stands for the phosphate group that links two nucleotides.
+  * CpGs are less frequent than expected by chance, to prevent extraneous methylation.
+* ~28M CpG sites in the human genome clustered into "islands"
+  * Strong inverse correlation with gene expression
+  * Used to silence [transposable elements](https://en.wikipedia.org/wiki/Transposable_element)
+<div style="height: 200px; overflow: hidden;">
+<img style="height: 300px; margin-top: -50px;" src="https://upload.wikimedia.org/wikipedia/commons/5/54/DNAme_landscape.svg">
+</div>
 
 <small>
-Sources: Pia Campagna <i>et al.</i> (2021) <a href="https://link.springer.com/article/10.1186/s13148-021-01200-8">Clinical Epigenetics 13: 214</a>; Hillary <i>et al.</i> (2023) <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1004247">PLOS Medicine 20(7): e1004247</a>.
+Image source: https://commons.wikimedia.org/wiki/File:DNAme_landscape.svg
 </small>
 
 ---
@@ -169,9 +174,24 @@ Image source: Morrison <i>et al.</i> (2023) <a href="https://academic.oup.com/bi
 ### Whole-genome bisulfite sequencing
 # Mappers for WGBS
 
-* Bisulfite treatment introduces differences that make it difficult to map reads.
-* **Three-letter aligners** convert all `C` to `T` on forward strand, all `G` to `A` on reverse strand of reference, prior to mapping (*e.g.*, Bismark).
-* **Wildcard aligners** replace all `C` in reference with `Y` to match both `C` and `T` (*e.g.*, BSMAP)
+<ul>
+<li>Bisulfite treatment introduces differences that make it difficult to map reads.</li>
+</ul>
+<div style="display: flex; align-items: center; justify-content: space-around; margin-top: -1em;">
+    <div style="flex: 1;">
+    <ul>
+    <li><b>Three-letter aligners</b> convert all C to T on forward strand, all G to A on reverse strand of reference, prior to mapping.</li>
+    <li><b>Wildcard aligners</b> replace all C in reference with Y to match both C and T</li>
+    </ul>
+    </div>
+    <div style="flex: 1.1; margin: 1em;">
+      <img src="/img/bismark.png" width="550px">
+      <br/>
+      <small>
+      Image source: Krueger and Andrews (2011) <a href="https://academic.oup.com/bioinformatics/article/27/11/1571/216956">Bioinformatics 27(11): 1571-1572</a>.
+      </small>
+    </div>
+</div>
 
 ---
 
@@ -183,6 +203,14 @@ Image source: Morrison <i>et al.</i> (2023) <a href="https://academic.oup.com/bi
 * Clusters of DMCs in the genome can be grouped into a differentially-methylated region (DMR) if they meet specific criteria.
   * Hidden Markov models can infer DMRs, where transition probabilities can account for the distance between adjacent DMCs (*e.g.*, ComMet, HMM-Fisher).
 
+---
+
+Identifying a DMR from methylation on chromosome 2 for cancerous (n=8) and healthy (n=8) colon cancer samples 
+<img src="/img/bump-hunting.png">
+
+<small>
+Image source: Jaffe <i>et al.</i> (2012) Bump hunting to identify differentially methylated regions in epigenetic epidemiology studies.  <a href="https://academic.oup.com/ije/article/41/1/200/650955">Int J Epidemiol 41(1): 200-209</a>.
+</small>
 
 ---
 
@@ -197,25 +225,42 @@ Image source: <a href="https://commons.wikimedia.org/wiki/File:Crawford_Lake_con
 
 # DNA methylation microarray
 
-* Following bisulfite conversion, sample undergoes amplification and fragmentation.
-* The amplicon is denatured and allowed to hybridize to probes on a chip.
-* Each probe consists of a 50-mer attached to a bead that fluoresces on binding.
-  * Type I probes have methylated and unmethylated probe sequences per CpG.
-  * Type II probes use only one sequence, occupying half as much space as a Type I.
+<div style="display: flex; align-items: center; justify-content: space-around;">
+    <div style="flex: 1;">
+    <ul>
+    <li>Following bisulfite conversion, sample undergoes amplification and fragmentation.</li>
+    <li>The amplicon is denatured and allowed to hybridize to probes on a chip.</li>
+    <li>Each probe consists of a 50-mer attached to a bead that fluoresces on binding.</li>
+     </div>
+    <div style="flex: 1; margin: 1em;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/68/Illuminamethylationworkflow.png">
+      <small>
+      Image source: <a href="https://commons.wikimedia.org/wiki/File:Illuminamethylationworkflow.png">Work flow of Illumina Methylation Assay using the Infinium II platform</a>.  Phoebe Lu (public domain).
+      </small>
+    </div>
+</div>
 
 ---
 
 ### DNA methylation microarray
 # Array types
 
-* The [Inifinium MethylationEPIC](https://www.illumina.com/products/by-type/microarray-kits/infinium-methylation-epic.html) array covers 850K CpG sites in the human genome.
-* More recent (2022) EPICv2 array covers ~930K CpG sites in the human genome.
+* The Infinium Human Methyl-ation27 bead chip (2008) covered 27K CpG sites in the human genome, primarily within promoter regions.</li>
+* Infinium HumanMethylation450 expanded the number of CpG sites to 450K in promoters, coding and intergenic regions (2008)</li> 
+* The EPIC array (2016) covered 850K CpGs (over 99% of RefSeq genes), including <a href="https://en.wikipedia.org/wiki/Enhancer_(genetics)">enhancer regions</a>.</li>
+* EPICv2 array (2022) covers ~930K CpG sites, covering more enhancers and more diverse ancestry groups.</li>
+
+
+<small>
+Source: Bizet et al. 2022. <a href="https://www.tandfonline.com/doi/full/10.1080/15592294.2022.2135201">Epigenetics 17: 2434-2454</a>.
+</small>
+
 
 ---
 
 # Methylation array workflow
 
-1. Import raw IDAT (Intensity DATa) file (encrypted XML)
+1. Import raw IDAT file 
 2. Probe and sample level filtering
   * *e.g.*, cross-reactivity: off-target hybridization of probes to polymorphisms or sex chromosomes.
 3. Normalization: background correction
@@ -224,10 +269,95 @@ Image source: <a href="https://commons.wikimedia.org/wiki/File:Crawford_Lake_con
 
 ---
 
-### Normalization
+### Methylation array workflow
+# IDAT files
+
+* The IDAT (Intensity DATa) file format is proprietary, encrypted XML.
+* IDAT files are named by the following convention:
+  `5859594006_R01C01_Grn.idat`
+  * `5859594006` is a unique 12-digit BeadChip barcode
+  * `R01` is the row number of the sample on the BeadChip
+  * `C01` is the column number of the sample
+  * `Grn` indicates the intensities are for the green channel (`Red` for red channel)
 
 ---
 
+### Methylation array workflow
+# Measuring intensities
+
+* Infinium platforms record two measurements for each CpG: the methylated ($M$) and unmethylated ($M$) intensities.
+* These probe intensities may be recorded as an overall intensity:
+  $$\beta = \frac{M}{M+U+\alpha}$$
+  where $\alpha$ is a constant that regularizes $\beta$ when intensities are low.
+* Intensities can also be quantified as an M-value:
+  $$\text{M-value} = \log_2\left(\frac{M}{U}\right)$$
+  * $\beta$ ranges from 0 to 1, while an M-value of 0 indicates similar intensities.
+
+---
+
+### Methylation array workflow
+# Minfi
+
+* Minfi is a popular Bioconductor R package for analyzing methylation array data.
+* Provides functions to convert raw IDAT files to an `RGChannelSet` object.
+* Pre-processing converts `RGChannelSet` into a `MethylSet` object for initial QC.
+* Converting intensities to $\beta$ and/or M-values and annotating CpG sites with genome coordinates yields `GenomicRatioSet`.
+
+---
+
+
+### Filtering
+# Probes containing common SNPs
+
+* Some CpGs overlap known SNPs, so we need to account for each individual's polymorphisms to correctly interpret their methylation data.
+* Polymorphisms at the base before CpGs may also affect intensities due to single base extension used by Illumina type I probes.
+
+| Polymorphism | Type I probes | Type II probes |
+|--------------|---------------|----------------|
+| C  | 5956 (4.4%) | 29568 (8.4%) |
+| G | 5961 (4.4%) | 27944 (8.0%) |
+| Base before C | 1429 (1.1%) |  |
+| Total probes affected | 12671 (9.4%) | 54206 (15.5%) |
+
+<br/>
+<small>
+Source: Chen <i>et al.</i> (2013) Discovery of cross-reactive probes and polymorphic CpGs in the Illumina Infinium HumanMethylation450 microarray. <a href="https://www.tandfonline.com/doi/full/10.4161/epi.23470#d1e246">Epigenetics 8(2): 203-209</a>.
+</small>
+
+---
+
+### Filtering
+# Cross-reactive probes
+
+* A substantial number of probes for autosomal CpG sites will co-hybridize to the sex chromosomes at sites with &ge;94% identity.
+  * These probes have significant differences in methylation intensity between sexes due to this cross-reactivity.
+
+| Max nt matched to off-target site | Type I probes | Type II probes |
+|-----------------------------------|---------------|----------------|
+| 50 | 146 (0.1%) | 462 (0.1%) |
+| 49 | 5959 (4.4%) | 7981 (2.3%) |
+| 48 | 3390 (2.5%) | 5349 (1.5%) |
+| 47 | 1939 (1.4%) | 4007 (1.1%) |
+| Total cross-reactive probes | 11434 (8.4%) | 17799 (5.1%) |
+
+<br/>
+<small>
+Source: Chen <i>et al.</i> (2013) Discovery of cross-reactive probes and polymorphic CpGs in the Illumina Infinium HumanMethylation450 microarray. <a href="https://www.tandfonline.com/doi/full/10.4161/epi.23470#d1e246">Epigenetics 8(2): 203-209</a>.
+</small>
+
+---
+
+### Quality control
+# Cell-type composition
+
+* A sample contains many different types of cells.  This heterogeneity may result in spurious differences between samples.
+* The relative proportions of cell types can be estimated by [deconvolution](https://en.wikipedia.org/wiki/Deconvolution).
+  * We assume each cell type has a different methylation signature.
+  * The observed methylation profile is a mixture of these signatures.
+  * Deconvolution attempts to solve for the optimal frequencies of cell types.
+* Most commonly applied to samples derived from blood (CD4+, CD8+, NK, monocytes, etc.)
+
+---
 
 ### Visualization
 
