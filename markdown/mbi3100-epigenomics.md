@@ -383,6 +383,7 @@ Image source: Touleimat and Tost (2012) <a href="https://pubmed.ncbi.nlm.nih.gov
 
 ---
 
+### Normalization
 # Quantile normalization
 * Forces the empirical distributions of signal intensity to be the same between probe types.
 
@@ -397,13 +398,100 @@ Image source: Zhao <i>et al.</i> (2020) How to do quantile normalization correct
 ---
 
 ### Visualization
+# Quality control: PCA outlier removal
 
+* PCA projects high-dimensional methylation data to a much smaller number of components, reveals outliers.
+* Can use PCs as covariates to regress out unknown sources of variability.
+<img src="/img/PCA-outliers.png" height="333px"/>
 
 ---
 
 ### Analysis
-# Pathway enrichment
+# Linear modeling in R
+
+* The dependent variable (*e.g.*, methylation at one probe) is always on the left, and the independent (predictor) variable(s) are on the right.
+
+```R
+Call:
+lm(formula = height ~ age, data = ageandheight)
+
+Residuals:
+     Min       1Q   Median       3Q      Max
+-0.27238 -0.24248 -0.02762  0.16014  0.47238
+
+Coefficient
+            Estimate Std. Error t value Pr(>|t|)
+(Intercept)  64.9283     0.5084  127.71  < 2e-16 ***
+age           0.6350     0.0214   29.66 4.43e-11
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.256 on 10 degrees of freedom
+Multiple R-squared:  0.9888,    Adjusted R-squared:  0.9876
+```
 
 ---
 
-# Functional enrichment analysis
+### Visualization
+# Volcano plots
+
+<div style="display: flex; align-items: center; justify-content: space-around;">
+  <div style="flex: 1;">
+  <ul>
+  <li>Plots $(-\log_{10})$-transformed P-values ($y$-axis) against $\log_2$-transformed effect size on $x$-axis.</li>
+  <li>Identifies the most meaningful changes in a large number of tests.</li>
+  <li>Characteristic 'U-shape' occurs because greater fold-changes tend to yield smaller P-values.</li>
+  </ul>
+  </div>
+  <div style="flex: 1;">
+    <img src="/img/volcano-plot.png" height="400px">
+    <small>
+    Image source: kevinblighe, <a href="https://github.com/kevinblighe/EnhancedVolcano/blob/devel/README_files/figure-gfm/ex1-1.png">EnhancedVolcano</a> Bioconductor R package.
+    </small>
+  </div>
+</div>
+
+---
+
+### Analysis
+# Gene set enrichment analysis
+* A **gene set** is any *a priori* classification of genes into biologically relevant groups:
+  * Members of the same biochemical pathway
+  * Genes annotated with the same molecular function
+  * Transcripts expressed in the same cellular compartments
+  * Co-regulated / co-expressed genes
+* Generally a pre-curated list of associations, but a user may input their own gene set of interest.
+
+---
+
+### Gene set enrichment 
+# GO / KEGG
+
+* Gene Ontology (GO) puts known biological functional roles into overarching terms or categories
+  * GO covers three main domains: Cellular Component (CC), Molecular Function (MF), Biological Process (BP)
+* [KEGG PATHWAY](https://www.genome.jp/kegg/pathway.html) is a database of biological pathways.
+  * A pathways represents a series of actions among molecules that lead to a certain product or change.
+  * Main types of pathways are Metabolic, Gene Regulation, and Signal Transduction.
+
+---
+
+### Gene set enrichment
+# Application to methylation analysis
+
+* [Gene set enrichment analysis](https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis) (GSEA) can increase the signal-to-noise ratio and yield more interpretable results. 
+* CpGs can occur anywhere in the genome, not just within a gene.  It is not obvious how to map from methylation results to gene sets.
+  * Only a few GSEA programs are designed to handle methylation data (*e.g.*, MethylGSA, missMethyl).
+
+---
+
+<section data-background="#333" style="color:white">
+
+<h1 style="color:white">Key points</h1>
+
+<ul>
+<li>Epigenetic marks are non-heritable genome modifications that can be associated with disease.</li>
+<li>CpG methylation is generally measured by bisulfite treatment, followed by whole-genome sequencing or microarray analysis.</li>
+<li>Methylation microarray analysis has many steps, including removal of probes containing SNPs, cross-reactive probes; normalization for cell types and probe types; outlier detection; regression; enrichment analysis.</li>
+</ul>
+
+</section>
