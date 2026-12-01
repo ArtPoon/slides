@@ -355,7 +355,6 @@ $$P(Y_{ij}|\lambda_{i}) = \frac{\lambda_{i}^{Y_{ij}}\exp(-\lambda_i)}{Y_{ij}!}$$
 
 * The variance of the Poisson distribution equals the mean, $\lambda_{ij}$.
   * This is a bad assumption - empirically, the variance of read counts exceeds the mean (the counts are [overdispersed](https://en.wikipedia.org/wiki/Overdispersion)).
-  * Overdispersion may be caused by 
 * This is addressed by the [negative binomial distribution](https://en.wikipedia.org/wiki/Negative_binomial_distribution), which can be written as:
 `$$
 \begin{aligned}
