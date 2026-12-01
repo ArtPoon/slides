@@ -385,9 +385,14 @@ Image source: Touleimat and Tost (2012) <a href="https://pubmed.ncbi.nlm.nih.gov
 
 # Quantile normalization
 * Forces the empirical distributions of signal intensity to be the same between probe types.
-* Sort values for each probe type, average within ranks, and substitute the values with this average.
 
+![](/img/quantile-norm.png)
 
+* Subset-quantile within array normalization (SWAN; [Maksimovic *et al.* 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3446316/)) groups probes by number of CpG sites.
+
+<small>
+Image source: Zhao <i>et al.</i> (2020) How to do quantile normalization correctly for gene expression data analyses. <a href="https://www.nature.com/articles/s41598-020-72664-6">Sci Rep 10: 15534</a>.
+</small>
 
 ---
 
