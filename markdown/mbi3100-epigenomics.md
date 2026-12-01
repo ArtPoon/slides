@@ -478,9 +478,23 @@ Multiple R-squared:  0.9888,    Adjusted R-squared:  0.9876
 ### Gene set enrichment
 # Application to methylation analysis
 
-* [Gene set enrichment analysis](https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis) (GSEA) can increase the signal-to-noise ratio and yield more interpretable results. 
-* CpGs can occur anywhere in the genome, not just within a gene.  It is not obvious how to map from methylation results to gene sets.
-  * Only a few GSEA programs are designed to handle methylation data (*e.g.*, MethylGSA, missMethyl).
+<div style="display: flex; align-items: center; justify-content: space-around;">
+  <div style="flex: 1.3;">
+    <ul>
+      <li> <a href="https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis">Gene set enrichment analysis</a> (GSEA) can increase the signal-to-noise ratio and yield more interpretable results.</li>
+      <li>CpGs can occur anywhere in the genome, not just within a gene.</li>
+      <li>Only a few GSEA programs can map from differential methylation results to gene sets (<i>e.g.</i>, ebGSEA, MethylGSA, missMethyl).</li>
+    </ul>
+  </div>
+  <div style="flex: 1;">
+    <img src="/img/GOmeth.svg" height="500px">
+    <br/>
+    <small>
+  Modified from Maksimovic <i>et al.</i> (2021) <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8186068">Genome Biol 22: 173</a>.
+    </small>
+  </div>
+
+</div>
 
 ---
 
