@@ -351,11 +351,43 @@ Source: Chen <i>et al.</i> (2013) Discovery of cross-reactive probes and polymor
 # Cell-type composition
 
 * A sample contains many different types of cells.  This heterogeneity may result in spurious differences between samples.
-* The relative proportions of cell types can be estimated by [deconvolution](https://en.wikipedia.org/wiki/Deconvolution).
-  * We assume each cell type has a different methylation signature.
+* The relative proportions of cell types can be estimated by [deconvolution](https://en.wikipedia.org/wiki/Cellular_deconvolution).
+  * We work from a reference database of methylation signatures for each cell type.
   * The observed methylation profile is a mixture of these signatures.
   * Deconvolution attempts to solve for the optimal frequencies of cell types.
 * Most commonly applied to samples derived from blood (CD4+, CD8+, NK, monocytes, etc.)
+
+---
+
+Diagram of cell-type deconvolution
+
+![](/img/decomposition.png)
+
+<small>
+Modified from Rahmani <i>et al.</i> (2019) Cell-type-specific resolution epigenetics without the need for cell sorting or single-cell biology.  <a href="https://www.nature.com/articles/s41467-019-11052-9">Nat Commun 10: 3417</a>.
+</small>
+
+---
+
+# Normalization
+
+* Global methylation levels may vary from one sample to another.
+  * Batch effects when samples are processed on different microarrays.
+* The two types of probes on the Infinium 450K BeadChip have different signal intensity profiles:
+
+<img src="/img/450k-normalization.png" height="300px"/>
+
+<small>
+Image source: Touleimat and Tost (2012) <a href="https://pubmed.ncbi.nlm.nih.gov/22690668/">Epigenomics 4(3): 325-341</a>.
+</small>
+
+---
+
+# Quantile normalization
+* Forces the empirical distributions of signal intensity to be the same between probe types.
+* Sort values for each probe type, average within ranks, and substitute the values with this average.
+
+
 
 ---
 
