@@ -126,6 +126,7 @@ Image source: https://commons.wikimedia.org/wiki/File:DNAme_landscape.svg
   * There are two copies of the DNA sequence in each cell (except sex chromosomes in males).
 * A bulk methylation measurement averages these values across all cells in the sample.
   * Methylation levels can be highly tissue- and age-specific.
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/50/CpG_methylation_in_mouse_development.png" height="300px">
 
 ---
 
