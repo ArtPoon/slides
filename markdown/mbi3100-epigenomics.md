@@ -126,7 +126,11 @@ Image source: https://commons.wikimedia.org/wiki/File:DNAme_landscape.svg
   * There are two copies of the DNA sequence in each cell (except sex chromosomes in males).
 * A bulk methylation measurement averages these values across all cells in the sample.
   * Methylation levels can be highly tissue- and age-specific.
-<img src="https://upload.wikimedia.org/wikipedia/commons/5/50/CpG_methylation_in_mouse_development.png" height="300px">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/50/CpG_methylation_in_mouse_development.png" height="270px">
+
+<small>
+Image source: Lee, Hore and Wolf (2014) <a href="https://commons.wikimedia.org/wiki/File:CpG_methylation_in_mouse_development.png">Timeline of DNA methylation in the genome of mouse</a> (CC-BY-3.0)
+</small>
 
 ---
 
@@ -179,14 +183,14 @@ Image source: Morrison <i>et al.</i> (2023) <a href="https://academic.oup.com/bi
 <li>Bisulfite treatment introduces differences that make it difficult to map reads.</li>
 </ul>
 <div style="display: flex; align-items: center; justify-content: space-around; margin-top: -1em;">
-    <div style="flex: 1;">
+    <div style="flex: 1; font-size: 18pt;">
     <ul>
     <li><b>Three-letter aligners</b> convert all C to T on forward strand, all G to A on reverse strand of reference, prior to mapping.</li>
     <li><b>Wildcard aligners</b> replace all C in reference with Y to match both C and T</li>
     </ul>
     </div>
-    <div style="flex: 1.1; margin: 1em;">
-      <img src="/img/bismark.png" width="550px">
+    <div style="flex: 1.4; margin: 1em;">
+      <img src="/img/bismark.png" width="600px">
       <br/>
       <small>
       Image source: Krueger and Andrews (2011) <a href="https://academic.oup.com/bioinformatics/article/27/11/1571/216956">Bioinformatics 27(11): 1571-1572</a>.
@@ -200,9 +204,9 @@ Image source: Morrison <i>et al.</i> (2023) <a href="https://academic.oup.com/bi
 # Differential methylation analysis
 
 * Compares methylation levels at each CpG site between two or more groups (*e.g.*, case-control).
-  * Differentially methylated cytosines (DMCs) can be identified by Fisher's exact test or the $\chi^2$ test (*e.g.*, MethylKit).
+  * Differentially methylated cytosines (DMCs) can be identified by Fisher's exact test or the $\chi^2$ test (*e.g.*, [MethylKit](https://bioconductor.org/packages/release/bioc/html/methylKit.html)).
 * Clusters of DMCs in the genome can be grouped into a differentially-methylated region (DMR) if they meet specific criteria.
-  * Hidden Markov models can infer DMRs, where transition probabilities can account for the distance between adjacent DMCs (*e.g.*, ComMet, HMM-Fisher).
+  * Hidden Markov models can infer DMRs, where transition probabilities can account for the distance between adjacent DMCs (*e.g.*, [ComMet](https://github.com/yutaka-saito/ComMet), [HMM-Fisher](https://github.com/xxy39/HMM-Fisher)).
 
 ---
 
@@ -229,7 +233,7 @@ Image source: <a href="https://commons.wikimedia.org/wiki/File:Crawford_Lake_con
 <div style="display: flex; align-items: center; justify-content: space-around;">
     <div style="flex: 1;">
     <ul>
-    <li>Following bisulfite conversion, sample undergoes amplification and fragmentation.</li>
+    <li>Following bisulfite conversion, sample undergoes <a href="https://www.qiagen.com/us/knowledge-and-support/knowledge-hub/technology-and-research/whole-genome-amplification/overview-on-whole-genome-amplification">amplification</a> and fragmentation.</li>
     <li>The amplicon is denatured and allowed to hybridize to probes on a chip.</li>
     <li>Each probe consists of a 50-mer attached to a bead that fluoresces on binding.</li>
      </div>
@@ -246,7 +250,7 @@ Image source: <a href="https://commons.wikimedia.org/wiki/File:Crawford_Lake_con
 ### DNA methylation microarray
 # Array types
 
-* The Infinium Human Methyl-ation27 bead chip (2008) covered 27K CpG sites in the human genome, primarily within promoter regions.</li>
+* The Infinium Human Methylation27 bead chip (2008) covered 27K CpG sites in the human genome, primarily within promoter regions.</li>
 * Infinium HumanMethylation450 expanded the number of CpG sites to 450K in promoters, coding and intergenic regions (2008)</li> 
 * The EPIC array (2016) covered 850K CpGs (over 99% of RefSeq genes), including <a href="https://en.wikipedia.org/wiki/Enhancer_(genetics)">enhancer regions</a>.</li>
 * EPICv2 array (2022) covers ~930K CpG sites, covering more enhancers and more diverse ancestry groups.</li>
@@ -287,12 +291,12 @@ Source: Bizet et al. 2022. <a href="https://www.tandfonline.com/doi/full/10.1080
 # Measuring intensities
 
 * Infinium platforms record two measurements for each CpG: the methylated ($M$) and unmethylated ($M$) intensities.
-* These probe intensities may be recorded as an overall intensity:
+* These probe intensities may be normalized by overall intensity for the $\beta$-value:
   $$\beta = \frac{M}{M+U+\alpha}$$
-  where $\alpha$ is a constant that regularizes $\beta$ when intensities are low.
+  * $\alpha$ is a constant that regularizes $\beta$ when intensities are low.
 * Intensities can also be quantified as an M-value:
-  $$\text{M-value} = \log_2\left(\frac{M}{U}\right)$$
-  * $\beta$ ranges from 0 to 1, while an M-value of 0 indicates similar intensities.
+  $$\text{M-value} = \log_2\left(M/U\right)$$
+* $\beta$ ranges from 0 to 1, while an M-value of 0 indicates similar intensities.
 
 ---
 
@@ -483,7 +487,7 @@ Multiple R-squared:  0.9888,    Adjusted R-squared:  0.9876
   <div style="flex: 1.3;">
     <ul>
       <li> <a href="https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis">Gene set enrichment analysis</a> (GSEA) can increase the signal-to-noise ratio and yield more interpretable results.</li>
-      <li>CpGs can occur anywhere in the genome, not just within a gene.</li>
+      <li>This is more difficult for DNA methylation: CpGs can occur anywhere in the genome, not just within a gene.</li>
       <li>Only a few GSEA programs can map from differential methylation results to gene sets (<i>e.g.</i>, ebGSEA, MethylGSA, missMethyl).</li>
     </ul>
   </div>
