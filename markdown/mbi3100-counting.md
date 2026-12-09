@@ -195,7 +195,7 @@ Image credit: Abellan-Schneyder <i>et al.</i> 2021, <a href="https://journals.as
 * The "Bayes" part of naive Bayes means that we treat both data and hypotheses (classes) as [random variables](https://en.wikipedia.org/wiki/Random_variable).
 <img src="/img/RDP-Venn.svg" height="100px"/>
 
-* The *conditional probability* that $Y=y_k$ given that $X=x_k$ is:
+* The *conditional probability* that $Y=y_i$ given that $X=x_k$ is:
   
   $$
   P(Y=y_i | X = x_k) = \frac{P(Y=y_i, X=x_k)}{P(X=x_k)}
@@ -232,9 +232,9 @@ $$
 
 * Then the *maximum a posteriori* class is calculated as:
 `$$
-\hat{y} = \underset{y_j}{\operatorname{argmax}} P(Y=y_i) \prod_{j=1}^{N} P(X_j|y_i)
+\hat{y} = \underset{y_i}{\operatorname{argmax}} P(Y=y_i) \prod_{k=1}^{N} P(X_k|y_i)
 $$`
-where $P(Y=y_i)$ is the prior probability of class $y_i$, and $P(X_j|y_i)$ is the probability of $j$-th feature given the sequence belongs to class $y_i$.
+where $P(Y=y_i)$ is the prior probability of class $y_i$, and $P(X_k|y_i)$ is the probability of $k$-th feature given the sequence belongs to class $y_i$.
   * The [argmax](https://en.wikipedia.org/wiki/Arg_max) operator returns the [argument](https://en.wikipedia.org/wiki/Argument_of_a_function) that maximizes the function.
 * The RDP classifier assumes a uniform prior on genera, *i.e.*, $P(Y)$ is a constant and drops out of the model.
 
@@ -271,7 +271,9 @@ Count k-mers
 <tbody>
 <tr> <td>AC</td> <td>1</td> <td>1</td> </tr>
 <tr> <td>AT</td> <td>2</td> <td>2</td> </tr>
+<tr> <td>CA</td> <td>0</td> <td>1</td> </tr>
 <tr> <td>CC</td> <td>0</td> <td>1</td> </tr>
+<tr> <td>CG</td> <td>0</td> <td>1</td> </tr>
 <tr> <td>CT</td> <td>1</td> <td>0</td> </tr>
 <tr> <td>TA</td> <td>2</td> <td>1</td> </tr>
 <tr> <td>TC</td> <td>0</td> <td>1</td> </tr>

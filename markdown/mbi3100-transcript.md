@@ -28,6 +28,20 @@
 
 ---
 
+# RNA isoforms
+
+* Different RNA transcripts ([isoforms](https://en.wikipedia.org/wiki/Isoform)) can be produced from the same stretch of genomic DNA, due to:
+  * Alternative start and stop codons
+  * [Alternative splicing](https://en.wikipedia.org/wiki/Alternative_splicing), different combinations of introns and exons
+  * Alternative polyadenylation, leading to different 3' untranslated regions that affect RNA stability and transport
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/DNA_alternative_splicing.gif?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" height="220px"/>
+<small>
+Image credit: <a href="https://commons.wikimedia.org/wiki/File:DNA_alternative_splicing.gif">National Human Genome Research Institute</a>, public domain
+</small>
+
+---
+
 # Microarrays
 
 <table>
@@ -120,19 +134,6 @@ Image credit: https://commons.wikimedia.org/wiki/File:RNA-Seq-alignment.png
 Image credit: Stark <i>et al.</i> (2019) <a href="https://www.nature.com/articles/s41576-019-0150-2">Nature Rev Genet 20: 631-656</a>.
 </small>
 
----
-
-# RNA isoforms
-
-* Different RNA transcripts ([isoforms](https://en.wikipedia.org/wiki/Isoform)) can be produced from the same stretch of genomic DNA, due to:
-  * Alternative start and stop codons
-  * [Alternative splicing](https://en.wikipedia.org/wiki/Alternative_splicing), different combinations of introns and exons
-  * Alternative polyadenylation, leading to different 3' untranslated regions that affect RNA stability and transport
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/DNA_alternative_splicing.gif?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" height="220px"/>
-<small>
-Image credit: <a href="https://commons.wikimedia.org/wiki/File:DNA_alternative_splicing.gif">National Human Genome Research Institute</a>, public domain
-</small>
 
 ---
 
@@ -169,6 +170,26 @@ Image credit: <a href="https://commons.wikimedia.org/wiki/File:DNA_alternative_s
 * Typical outputs:
   * SAM: tab-separated file of mapped read information
   * FASTQ file of unmapped reads
+
+---
+
+### Workflow
+# GTF format
+
+Chromosome name, annotation source, feature type, start location, end location, score (unused), strand (+/-), phase (for CDS features, additional key-value metadata.
+
+```
+##description: evidence-based annotation of the human genome (GRCh38), version 50 (Ensembl 116)
+##provider: GENCODE
+##contact: gencode-help@ebi.ac.uk
+##format: gtf
+##date: 2026-04-08
+chr1	HAVANA	gene	11121	24894	.	+	.	gene_id "ENSG00000290825.2"; gene_type "lncRNA"; gene_name "DDX11L16"; level 2; tag "overlaps_pseudogene";
+chr1	HAVANA	transcript	11121	14413	.	+	.	gene_id "ENSG00000290825.2"; transcript_id "ENST00000832824.1"; gene_type "lncRNA"; gene_name "DDX11L16"; transcript_type "lncRNA"; transcript_name "DDX11L16-260"; level 2; tag "TAGENE";
+chr1	HAVANA	exon	11121	11211	.	+	.	gene_id "ENSG00000290825.2"; transcript_id "ENST00000832824.1"; gene_type "lncRNA"; gene_name "DDX11L16"; transcript_type "lncRNA"; transcript_name "DDX11L16-260"; exon_number 1; exon_id "ENSE00004248723.1"; level 2; tag "TAGENE";
+chr1	HAVANA	exon	12010	12227	.	+	.	gene_id "ENSG00000290825.2"; transcript_id "ENST00000832824.1"; gene_type "lncRNA"; gene_name "DDX11L16"; transcript_type "lncRNA"; transcript_name "DDX11L16-260"; exon_number 2; exon_id "ENSE00004248735.1"; level 2; tag "TAGENE";
+chr1	HAVANA	exon	12613	12721	.	+	.	gene_id "ENSG00000290825.2"; transcript_id "ENST00000832824.1"; gene_type "lncRNA"; gene_name "DDX11L16"; transcript_type "lncRNA"; transcript_name "DDX11L16-260"; exon_number 3; exon_id "ENSE00003582793.1"; level 2; tag "TAGENE";
+```
 
 ---
 
@@ -311,7 +332,7 @@ Source: <a href="https://www.nature.com/articles/ncb3117">Mouse mammary gland da
 ### Normalization
 # Within-sample normalizations
 
-* An intuitive answer is divide the read count by transcript length
+* An intuitive solution is to divide the read count by transcript length:
   * Let $q_i$ be the number of reads mapped to the $i$-th transcript.
   * Let $l_i$ be the length of the $i$-th transcript.
 * [Transcripts Per Million](https://link.springer.com/article/10.1186/1471-2105-12-323) accounts for differences in transcript lengths and library size:
