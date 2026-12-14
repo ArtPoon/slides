@@ -1,4 +1,4 @@
-# MBI 4750G
+# MBI 4750B
 ## Introduction
 ![](https://imgs.xkcd.com/comics/university_website.png)
 
@@ -10,82 +10,85 @@
   * Dr. Art Poon (apoon42@uwo.ca)
   * Office hours by appointment (arrange by e-mail!)
 * Teaching assistant:
-  * Paula Magbor (pmagbor3@uwo.ca)
-
----
-
-# Schedule
-
-* Lectures 
-  * Mondays and Fridays (9:30am - 10:20am)
-* Labs: 
-  * Wednesdays (9:30am - 11:20am)
-  * **You are expected to attend all labs!**
-  * Check [UWO Extranet](https://www.extranet.uwo.ca/extranet/) for location
-  * Lab assignments are due at midnight of the same day, with a 72 hour "flexibility" period.
+  * Jonathan Wang
 
 ---
 
 # Evaluation
 
-* There are 9 computing lab assignments on Wednesdays.
-* The remaining lab times are reserved for working on your project.
+<br/>
 
 | Assessment | Deadline | Weight |
 |----|---|---|
-| Computing lab assignments | | 35% |
-| Data report | February 6, 2026 (72h flex) | 15% |
-| Draft report | March 13, 2026 (72h flex) | 15% |
-| Final report | April 6, 2026 (72h flex) | 30% |
-| Quizzes and participation | | 5% |
+| Computing lab assignments | 11:59pm same day | 30% |
+| Midterm | February 11, 2027 | 30% |
+| Final exam | To be determined | 30% |
+| Quizzes and participation | Ongoing | 10% |
+
+* Each unit has a required reading and quiz.  You are strongly encouraged to do these *before* the lectures for that unit!
+* <b>New this year</b>: We have switched from a term project (essay) format to written exams to mitigate AI misuse.
 
 ---
 
-# Independent project
-
-* This is an [essay course](https://www.uwo.ca/univsec/pdf/academic_policies/registration_progression_grad/coursenumbering.pdf)!
-
-* Written assessments will be reports about an independent project.
-  * Please do not start your project at the last minute!
-
-* You are responsible for *independently* collecting data and analyzing it using the methods that you will learn in this course.
-
-* [TurnItIn](https://elearningtoolkit.uwo.ca/tools/TurnItIn.html) *will* be used to assess written assignments.
+# Computing labs
+* Wednesdays (9:30am - 11:20am)
+* **You are expected to attend all labs!**  Labs without in-person attendance will not be graded.
+* Lab assignments are due at midnight of the same day.
+* Two assignments with the lowest grades will be dropped to accommodate missed labs due to unexpected circumstances.
 
 ---
 
 # Course policy on AI
 
-<table>
-  <tr>
-    <td style="font-size: 20pt;">
-    <ul>
-      <li>Use of generative AI for lab assignments or your project is <u>prohibited</u>.</li>
-      <ul>
-        <li>If you are relying on AI, then you have resigned yourself to being replaced by a computer.</li>
-      </ul>
-      <li>This course <i>will</i> teach you many of the concepts underlying deep learning (<i>e.g.</i>, maximum likelihood, MCMC, Bayesian inference).</li>
-    </ul>
-    </td>
-    <td width="35%">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Educationtechnology.png/480px-Educationtechnology.png"/>
-      <small>
-      An example of AI image misgeneration based on "education technology" prompt (<a href="https://commons.wikimedia.org/wiki/File:Educationtechnology.png">WikiMedia Commons</a>).
-    </small>
-    </td>
-  </tr>
-</table>
+* Use of AI tools for lab assignments is <u>prohibited</u>.
+  * Your user account on the server will be audited for evidence of AI use.
+  * Assignments with insufficient evidence of independent work will receive a zero grade.
+* Our learning objectives are for you to <u>understand</u>:
+  * which tools are right for a problem
+  * what are the underlying assumptions
+  * how to validate, interpret and act on the results
 
 ---
 
-# Anti-AI mitigation strategies
+# Issues with AI
 
-* Written assessments will place greater weight on methods and results.
-* All analyses <u>must</u> be run on the course server.
-  * All user files, modification dates, and command histories are tracked.
-* Your data and workflow on the server should be organized and documented.
-* Your reports must contain at least one figure.
+<div style="display: flex; align-items: center; justify-content: space-around;">
+  <div class="panel" style="background-color: #eff;">
+  <h4>Cognitive off-loading</h4>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Mind_brain.png" height="150px" style="border: 0px; padding: 1ex;">
+  Students using AI tools tended to finish assignments faster but scored 15% to 20% lower on exams<a href="https://scale.stanford.edu/ai/repository/generative-ai-learning-penalty-evidence-chinese-secondary-education"><sup>1,</sup></a><a href="https://arxiv.org/abs/2601.20245"><sup>2,</sup></a><a href="https://arxiv.org/abs/2604.04721"><sup>3</sup></a>.
+  </div>
+  <div class="panel" style="background-color: #fef;">
+  <h4>Exploitation of human labour</h4>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/North_South_divide_%28expanded%29.png" height="100px" style="border: 0px; padding: 1ex;">
+  Generative AI models were refined by outsourcing reinforcement learning tasks to underpaid labourers in the Global South<a href="https://repository.essex.ac.uk/38858/"><sup>4,</sup></a><a href="https://www.elgaronline.com/edcollchap/book/9781035338764/chapter10.xml"><sup>5,</sup></a><a href="https://time.com/6247678/openai-chatgpt-kenya-workers/"><sup>6</sup></a></a>.
+  </div>
+  <div class="panel" style="background-color: #ffe;">
+  <h4>Environmental impacts</h4>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/43/Anti-AI_march_in_Edinburgh%2C_14_November_2026_%284%29.jpg">
+  Data centers had an energy footprint of 189 million tonnes of CO<sub>2</sub> and 4.5 trillion liters of water in 2025<a href="https://unu.edu/sites/default/files/2026-10/UNU-INWEH-Report-The_Env_Cost_of_AI-2026.pdf"><sup>7</sup></a>
+  and drive unsustainable mining of lithium and cobalt<a href="https://www.nature.com/articles/d41586-026-04017-8?WT.ec_id=NATURE-202612"><sup>8</sup></a>.
+  </div>
+  <div class="panel"  style="background-color: #eef;">
+  <h4>Inaccurate outputs</h4>
+  LLMs can generate misleading or false information.
+  This may occur if the prompt is ambiguous or incorrect, if the training data are outdated, or by 'hallucination'.
+  </div>
+</div>
 
+<small>
+Image sources: <a href="https://commons.wikimedia.org/wiki/File:Mind_brain.png">Illustration of the brain as a computational system</a> (CC0); <a href="https://commons.wikimedia.org/wiki/File:North_South_divide_(expanded).png">edited version of North South divide</a> (CC0); <a href="https://commons.wikimedia.org/wiki/File:Anti-AI_march_in_Edinburgh,_14_November_2026_(4).jpg">anti-AI march in Edinburgh, Nov 14, 2026</a> (CC-BY-SA 4.0).
+</small>
+
+---
+
+# Course AI statement
+
+* No generative AI tools were used in the development and updating of materials for this course.
+* The lecture slides are manually written in Markdown, HTML, CSS and JavaScript.  
+  * All source revisions from the last seven years can be viewed at the open [GitHub repository](https://github.com/ArtPoon/slides).
+  * Images are credited to sources.
+* Python and R scripts in the labs were written by me.
 
 ---
 
@@ -94,7 +97,9 @@
 * This course has no prerequisites in computer science.
 * **You will not have to write any of your own code.**
 * *However*, you will need to become comfortable with the [command line interface](https://en.wikipedia.org/wiki/Command-line_interface).
-* Reviewing the [introduction to UNIX](https://westernu.brightspace.com/d2l/le/lessons/68221/topics/2639285) is *strongly recommended*.
+* Reviewing the [introduction to UNIX](https://westernu.brightspace.com/d2l/le/lessons/232226/topics/4036550) is *strongly recommended*.
+
+<img src="https://imgs.xkcd.com/comics/tar.png" height="150px">
 
 ---
 
@@ -104,7 +109,7 @@
   * Two AMD EPYC 64-core CPUs
   * 1.5 TB of RAM
   * Running Linux (Ubuntu 22.04)
-* Access is restricted to students enrolled in the course.
+* Access is restricted to students enrolled in MBI courses.
 * Usage is monitored!  You may **not** use this server for any tasks unrelated to this course.
 
 ---
@@ -114,7 +119,7 @@
 * Bioinformatics is the use of computers to manage and analyze biological data.
   * Driven by unprecedented amount of data produced by the Human Genome Project.
 * New lab technologies can produce overwhelming amounts of data.
-  * *e.g.*, a NextSeq 550 benchtop system can produce about four human genomes (assuming 10x coverage) in about 24 hours.
+  * *e.g.*, a NextSeq 2000 benchtop system can produce about six human genomes (assuming 30x coverage) in less than 48 hours.
 * Much of bioinformatics concerns genetic sequence data, although there are other important domains (structural data, imaging data).
 
 ---
@@ -128,15 +133,13 @@
 
 ---
 
-<small>
 Early findings on the rapid global spread of SARS-CoV-2 (left) and estimated rate of evolution (right)
-</small>
 
 <img src="/img/rambaut-virological.png" height=500/>
 
-<small><small>
+<small>
 Image credit: Andrew Rambaut (2020) <a href="https://virological.org/t/phylodynamic-analysis-176-genomes-6-mar-2020/356">Phylogenetic analysis of nCoV-2019 genomes</a>.  https://virological.org
-</small></small>
+</small>
 
 ---
 
@@ -154,48 +157,14 @@ Image credit: Andrew Rambaut (2020) <a href="https://virological.org/t/phylodyna
     <td width="45%">
       <img src="/img/gisaid.svg" width="500px"/>
       <br/>
-      <small>
       Number of new SARS-CoV-2 genomes deposited in the GISAID database per week.
-      </small>
     </td>
   </tr>
 </table>
 
----
-
-# NCBI Genbank
-
-* One of the most important resources for sequence data is the NCBI Genbank database (https://www.ncbi.nlm.nih.gov/genbank).
-<img src="/img/genbank.png" width="600px">
-* Mirrored by:
-  * the European Nucleotide Archive (https://www.ebi.ac.uk/ena/browser/home) 
-  * the DNA Data Bank of Japan (https://www.ddbj.nig.ac.jp/index-e.html)
-
----
-
-# Genbank format
-
-* A very complex format that contains a diverse amount of information:
-
-```
-LOCUS       KT001281                 265 bp    DNA     linear   VRL 29-JUL-2015
-DEFINITION  Hepatitis B virus isolate 306 polymerase (P) gene, partial cds.
-ACCESSION   KT001281
-VERSION     KT001281.1
-KEYWORDS    .
-SOURCE      Hepatitis B virus
-  ORGANISM  Hepatitis B virus
-            Viruses; Riboviria; Pararnavirae; Artverviricota; Revtraviricetes;
-            Blubervirales; Hepadnaviridae; Orthohepadnavirus.
-REFERENCE   1  (bases 1 to 265)
-  AUTHORS   Oluyinka,O.O., Tong,H.V., Bui Tien,S., Fagbami,A.H., Adekanle,O.,
-            Ojurongbe,O., Bock,C.T., Kremsner,P.G. and Velavan,T.P.
-  TITLE     Occult Hepatitis B Virus Infection in Nigerian Blood Donors and
-            Hepatitis B Virus Transmission Risks
-  JOURNAL   PLoS ONE 10 (7), E0131912 (2015)
-   PUBMED   26148052
-  REMARK    Publication Status: Online-Only
-```
+<small>
+Image source: Own work. Data from obtained from https://gisaid.org.
+</small>
 
 ---
 

@@ -101,6 +101,21 @@ body {
   font-weight: 400;
   }
 
+.reveal div.panel {
+  flex: 1; 
+  padding: 1ex;
+  margin: 6px; 
+  border: 2px solid grey; 
+  border-radius: 12px; 
+  height: 450px;
+  font-weight: 500;
+  font-size: 16pt;
+}
+
+.reveal div.panel sup {
+  font-size: 10pt;
+}
+
 /* Ensure certain elements are never larger than the slide itself */
 .reveal img,
 .reveal video,
@@ -282,6 +297,11 @@ body {
 .reveal sup {
   vertical-align: super; 
   font-size: 16pt;
+}
+
+.reveal sup.small {
+  vertical-align: super;
+  font-size: 10pt;
 }
 
 .reveal sub {
