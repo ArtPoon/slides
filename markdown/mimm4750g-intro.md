@@ -108,7 +108,7 @@ Image sources: <a href="https://commons.wikimedia.org/wiki/File:Mind_brain.png">
 * A server funded by the UWO SSC's [Science Student Donation](https://www.uwo.ca/sci/counselling/procedures/science_student_donation.html) initiative.
   * Two AMD EPYC 64-core CPUs
   * 1.5 TB of RAM
-  * Running Linux (Ubuntu 22.04)
+  * Running Linux (Ubuntu 24.04)
 * Access is restricted to students enrolled in MBI courses.
 * Usage is monitored!  You may **not** use this server for any tasks unrelated to this course.
 
