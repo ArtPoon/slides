@@ -30,6 +30,15 @@ body {
   display: inline-block;
 }
 
+/* override MathJax font size */
+.katex {
+  font: normal 1em KaTeX_Main, math, Times New Roman, serif !important;
+}
+
+.katex-display {
+  margin: 1ex 0 !important;
+}
+
 .reveal {
   font-family: "Lato", Helvetica, sans-serif;
   font-size: 28px;

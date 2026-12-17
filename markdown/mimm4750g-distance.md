@@ -1,4 +1,4 @@
-# MBI 4750G
+# MBI 4750B
 ## Genetic distances
 
 ![](https://imgs.xkcd.com/comics/genetic_testing.png)
@@ -44,13 +44,14 @@ GGGATGCACTCGCTG
 # Multiple hits
 
 * A big problem with the Hamming and *p*-distances is that they tend to  underestimate the amount of evolution.
-  * Suppose we are tracking the evolution of a sequence `AAAA`
-  * A single mutation occurs resulting in `AGAA` ($p=0.25$)
+  * Suppose we are tracking the evolution of a sequence `AAAA`.  A single mutation occurs resulting in `AGAA` ($p=0.25$).
   * As we continue to accumulate mutations, the chance that we mutate a site *that has already undergone a mutation* increases.
-* Multiple hits mask evidence of previous evolution (`A` $\rightarrow$ `G` $\rightarrow$ `A`).
+* Multiple hits mask evidence of previous evolution
+<img src="/img/multiple-hits.png" height="250px">
 
 ---
 
+### Jukes-Cantor model
 # Modeling multiple hits
 
 * Let's make a few lousy assumptions:
@@ -62,19 +63,32 @@ GGGATGCACTCGCTG
 
 ---
 
+### Jukes-Cantor model
 # Jukes-Cantor formula
 
-* Because of multiple hits, the actual number of mutations tends to be *greater* than the number of visible differences.
-* Given a p-distance ($p$) between two sequences, the JC estimated number of mutations ($\hat{d}$) is:
-
-  $$\hat{d}=-\frac{3}{4}\ln\left(1-\frac{4}{3}p\right)$$
-
-* Note this is the mean (expected) estimate &mdash; evolution is stochastic, so there will be variation around this mean!
+* The probability of any nucleotide change at rate $\lambda$ after time $t$ is:
+  $$p(t) = \frac{3}{4}\left(1-e^{-4\lambda t}\right)$$
+  * We multiply the rate $\lambda$ by 4 because there are four "changes" away from a given base, including back to itself.
+  * $e^{-4\lambda t}$ is the Poisson probability of *no changes*
+* $t\rightarrow\infty \implies e^{-4\lambda t}\rightarrow 0$, and the probability that the nucleoitide is different converges to 3/4.
 
 ---
 
-<section data-state="jukes-slide"
-    <br/><br/><br/>
+### Jukes-Cantor model
+# Jukes-Cantor formula (2)
+
+* The expected number of changes in time $t$ is $d=3\lambda t$ &mdash; there are 3 other states to change to.
+* We can re-arrange the previous formula to estimate the actual number of mutations ($\hat{d}$), given we observed $p$ differences:
+  $$\hat{d}=-\frac{3}{4}\ln\left(1-\frac{4}{3}p\right)$$
+
+  * Note this is the mean (expected) estimate &mdash; evolution is stochastic, so there will be variation around this mean!
+* Because of multiple hits, the actual number of mutations tends to be *greater* than the number of visible differences.
+
+---
+
+<section data-state="jukes-slide">
+    <h3>Jukes-Cantor model</h3>
+    <br/>
     <div id="jukes" class="fig-container"
          data-fig-id="fig-jukes"
          data-file="/include/jukes-cantor.html"
@@ -84,6 +98,7 @@ GGGATGCACTCGCTG
 
 ---
 
+### Jukes-Cantor model
 # Why does this matter?
 
 * The Jukes-Cantor model enables us to estimate the divergence time of two populations (species or infections) more accurately.
@@ -93,21 +108,25 @@ GGGATGCACTCGCTG
 
 ---
 
+### Jukes-Cantor model
 # Improvements to Jukes-Cantor
 
-* [Kimura](https://en.wikipedia.org/wiki/Motoo_Kimura)'s two-parameter distance (1980, K2P) has different rates for transitions and transverions.
-* [Tajima](https://www.genetics.org/content/204/2/389)-[Nei](https://en.wikipedia.org/wiki/Masatoshi_Nei)'s (1984) distance allows unequal nucleotide frequencies.
-* [Tamura](http://www.biol.se.tmu.ac.jp/member/tamura/en/) 3-parameter distance (1992) extends K2P to allow for GC-content bias.
-* Tamura-Nei (1993, TN93) has two rates for transitions and a transverion rate, and unequal nucleotide frequencies.
+* [Kimura](https://en.wikipedia.org/wiki/Motoo_Kimura)'s two-parameter distance (1980, K2P) has different rates for transitions ($S$) and transverions ($V$).
+$$d_{\text{K80}} = -\frac{1}{2}\log(1-2S-V) - \frac{1}{4}\log(1-2V)$$
+
+* Hasegawa-Kishino-Yano (1985, HKY85) extends K80 with unequal nucleotide frequencies ($\pi_A, \pi_C, \pi_G, \pi_T$).
+* Tamura-Nei (1993, TN93) adds different rates for A-G and C-T transitions.
 
 ---
 
+### Genetic distances
 # Which distance should I use?
 
 * It is fairly likely that the assumption of equal nucleotide frequencies is broken.
   * The [HIV-1 genome](https://en.wikipedia.org/wiki/Structure_and_genome_of_HIV) is roughly 40% A's.
   * The [Actinobacteria](https://en.wikipedia.org/wiki/Actinobacteria) (including *Streptomyces*) are also known as "high G+C [Gram-positive bacteria](https://en.wikipedia.org/wiki/Gram-positive_bacteria)".
-* Transition/transversion bias is ubiquitous.
+* [Transition/transversion bias](https://en.wikipedia.org/wiki/Mutation_bias#Transition-transversion_bias) is ubiquitous.
+  * [G-to-A hypermutation](https://en.wikipedia.org/wiki/APOBEC3G#Cytidine_deamination_and_hypermutation) by host factors affects many pathogens.
 * TN93 is the most realistic distance for which a [closed-form expression](https://en.wikipedia.org/wiki/Closed-form_expression) exists.
 
 ---
@@ -124,36 +143,7 @@ GGGATGCACTCGCTG
 
 ---
 
-# Pairwise clustering
-
-* Calculate a pairwise distance matrix for a set of sequences.
-  * We usually use a multiple sequence alignment, but this is not strictly necessary.
-* There are several ways to convert the distance matrix to clusters, *i.e.*, hierarchical clustering.
-* The most common method is [single linkage clustering](https://en.wikipedia.org/wiki/Single-linkage_clustering).
-  * Any pair of sequences with a distance $d(x,y)$ below a threshold $d_{\mathrm{max}}$ are assigned to the same cluster.
-
----
-
-# Choosing thresholds
-
-* There is no general rule about how to select the threshold $d_{\mathrm{max}}$.
-* The number and sizes of clusters changes with different thresholds.
-  * As $d_{\mathrm{max}}\rightarrow 0$, every infection becomes a cluster of one.
-  * As $d_{\mathrm{max}}\rightarrow \infty$, all infections collapse into a single giant cluster.
-
----
-
-<section data-state="tn93-slide">
-  <br/>
-  <div id="tn93" class="fig-container"
-       data-fig-id="fig-tn93"
-       data-file="/include/clustering.html"
-       style="width:800px; margin:0 auto; height:700px">
-  </div>
-</section>
-
----
-
+### Distance clustering
 # Virus taxonomy
 
 * Taxonomy is the classification of organisms into groups.
@@ -165,6 +155,7 @@ GGGATGCACTCGCTG
 
 ---
 
+### Distance clustering
 # Example: hepatitis C virus (HCV)
 
 * HCV is a positive-sense single-stranded RNA virus that can establish a persistent infection in humans.
@@ -175,15 +166,17 @@ GGGATGCACTCGCTG
 
 ---
 
+### Distance clustering
 A histogram of p-distances among 76 HCV NS5 gene sequences from around the world.  Thresholds at 0.27 and 0.12 demarcate genotypes and subtypes, respectively.
 <img src="/img/hcv-dists.png" height="400px"/>
 
-<small><small>
+<small>
 Image source: Peter Simmonds (1995) Variability of hepatitis C virus. Hepatology 21(2): 570-583.
-</small></small>
+</small>
 
 ---
 
+### Distance clustering
 # HCV genotypes
 
 * This initial proposal eventually developed into a global consensus ([Simmonds et al. 2005](https://aasldpubs.onlinelibrary.wiley.com/doi/10.1002/hep.20819))
@@ -193,15 +186,16 @@ Image source: Peter Simmonds (1995) Variability of hepatitis C virus. Hepatology
 
 ---
 
+### Distance clustering
 # Current geographic distribution of HCV genotypes
 
 Genotype 4 is concentrated in central and north Africa; genotype 3 in central Asia.
 
 <img src="/img/hcv-global.png"/>
 
-<small><small>
+<small>
 Image source: The Polaris Observatory HCV Collaborators (2017) Global prevalence and genotype distribution of hepatitis C virus infection in 2015: a modelling study. Lancet Gastroenterol Hepatol 2: 161-176.
-</small></small>
+</small>
 
 ---
 

@@ -63,9 +63,9 @@
 
 ---
 
-<small><small>
+<small>
 Clusters of people living with HIV in British Columbia.  Red/orange = Strong, weak HIV-1 drug resistance.  Grey = deceased.  Circle size &propto; viral load.
-</small></small>
+</small>
 <img src="/img/crop-graph.png" height="500px"/>
 
 ---
@@ -78,38 +78,66 @@ Clusters of people living with HIV in British Columbia.  Red/orange = Strong, we
 
 <img width="400px" src="/img/connected-components.png"/>
 
+
 ---
 
-# Selecting thresholds
+# Pairwise clustering
 
-* How do we set the distance threshold for genetic clusters?
+* Calculate a pairwise distance matrix for a set of sequences.
+  * We usually use a multiple sequence alignment, but this is not strictly necessary.
+* There are several ways to convert the distance matrix to clusters, *i.e.*, hierarchical clustering.
+* The most common method is [single linkage clustering](https://en.wikipedia.org/wiki/Single-linkage_clustering).
+  * Any pair of sequences with a distance $d(x,y)$ below a threshold $d_{\mathrm{max}}$ are assigned to the same cluster.
+
+---
+
+### Pairwise clustering
+# Choosing thresholds
+
+* There is no general rule about how to select the threshold $d_{\mathrm{max}}$.
 * Higher thresholds (further from zero) eventually yield one enormous cluster.
   * A giant component is not that different from the entire population.
 * A low threshold (closer to zero) results in many small clusters.
-  * Having many clusters of one is not that different from the original population database.
-
+  * When every cluster contains only one infection, there is no information gain.
 
 ---
 
+<section data-state="tn93-slide">
+  <br/>
+  <div id="tn93" class="fig-container"
+       data-fig-id="fig-tn93"
+       data-file="/include/clustering.html"
+       style="width:800px; margin:0 auto; height:700px">
+  </div>
+</section>
+
+---
+
+### Pairwise clustering
 # Following convention
 
 * Typical thresholds for TN93 distances range from 0.005 (US CDC) to 0.02.
-* Remember, TN93 is a genetic distance measured in *expected numbers of nucleotide substitutions per site*.
+  * Remember, TN93 is a genetic distance measured in *expected numbers of nucleotide substitutions per site*.
 * TN93 program defaults to 0.015 (often expressed as 1.5%).
   * 1.5% was identified by [Aldous *et al.* (2012)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3529609/) as a "standard" threshold used in previous work.
 
+<div style="display: flex; align-items: center; justify-content: space-around;">
+  <div style="flex: 1;">
+  <img width="300px" src="https://journals.plos.org/plospathogens/article/figure/image?size=large&id=info:doi/10.1371/journal.ppat.1006000.g001"/>
+  </div>
+  <div style="flex: 1; font-weight: 500; font-size: 16pt;">
+  Distribution of TN93 distances between potential transmission pairs (blue) and random sequences (red).
+  <small>
+  Image source: Wertheim <i>et al.</i> (2017) <a href="https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1006000">Social and Genetic Networks of HIV-1 Transmission in New York City.</a>  PLOS Pathogens.
+  </small>
+  </div>
+</div>
+
+
+
 ---
 
-Distribution of TN93 distances between potential transmission pairs (blue) and random sequences (red).
-
-<img width="500px" src="https://journals.plos.org/plospathogens/article/figure/image?size=large&id=info:doi/10.1371/journal.ppat.1006000.g001"/>
-
-<small><small>
-Image source: Wertheim <i>et al.</i> (2017) <a href="https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1006000">Social and Genetic Networks of HIV-1 Transmission in New York City.</a>  PLOS Pathogens.
-</small></small>
-
----
-
+### Pairwise clustering
 # Concentrated vs. generalized epidemics
 
 * "Standard" thresholds for TN93 were developed in the context of concentrated epidemics, where transmission occurs mostly in defined risk groups.
@@ -117,9 +145,41 @@ Image source: Wertheim <i>et al.</i> (2017) <a href="https://journals.plos.org/p
 
 <img width="500px" src="/img/jiaa276.png"/>
 
-<small><small>
+<small>
 Image source: <a href="https://academic.oup.com/jid/article/222/10/1670/5850911">Novitsky <i>et al.</i> (2020)</a> J Infect Dis 222(10): 1670-1680.
-</small></small>
+</small>
+
+---
+
+# Tree-based clustering
+
+* Another approach to clustering sequences is to build a phylogenetic tree.
+  * A tree is a model of how sequences are related by common ancestors.
+* The disadvantage of this approach is that building a tree takes a lot more work.
+  * Pairwise distances are invariant (they do not change if we add more sequences), but trees are not.
+  * Trees may be more robust to variation in rates of evolution among sites (tend to fit more complex models; use all sequences jointly).
+
+---
+
+### Tree-based clustering
+# Tip-to-tip distances
+
+* The tip-to-tip or patristic distance is the total branch length separating two sequences in a phylogeny.
+
+<img src="/img/patristic.png" width="200px">
+
+* Patristic distances are generally highly correlated with other genetic distances.
+
+---
+
+### Tree-based clustering
+# Subtree clustering
+
+* A cluster can be the largest subtree where the mean or maximum branch length stays below some threshold.
+  * A subtree is generally a [monophyletic group](https://en.wikipedia.org/wiki/Monophyly) (an ancestor and all of its descendants).
+
+<img src="/img/clustering-clip.png" width="300px">
+
 
 ---
 
@@ -129,6 +189,7 @@ Image source: <a href="https://academic.oup.com/jid/article/222/10/1670/5850911"
   * Risk structure: a population is structured into two or more groups, where each group shares a common risk factor, *e.g.*, injection drug use.
 * A genetic cluster implies that a group of infections are related through **recent**, **rapid** transmission events.
   * These are often referred to as "transmission clusters" - *BUT* the edges do *not* represent transmission events!
+  * We *should* call these "genetic clusters" or "molecular clusters".
 
 
 ---
@@ -142,34 +203,10 @@ Image source: <a href="https://academic.oup.com/jid/article/222/10/1670/5850911"
 
 ---
 
-# Remember regression?
-
-* Hopefully you remember the basics of linear regression from second-year statistics:
-$$y = \beta x + \beta_0 + \epsilon$$
-
-  * $y$ is the dependent (outcome) variable
-  * $x$ is an independent (predictor) variable
-  * $\beta$ is the coefficient (slope)
-  * $\beta_0$ is the intercept (value of $y$ when $x=0$)
-  * $\epsilon$ is a noise term for residual variation
-
----
-
-# Assumptions of linear regression
-
-* $y$ is continuous-valued and linearly dependent on $x$
-* Residual variation is normally distributed, $\epsilon \sim \mathcal{N}(0, \sigma)$ and independent of $x$
-* Estimate $\beta$ and $\beta_0$ by least-squares minimization:
-$$L(\beta, \beta_0) =  \sum_i (y_i - (\beta x_i + \beta_0))^2 $$
-  * We can solve for $dL/d\beta=0$ and $dL/d\beta_0=0$.
-
----
-
 # Logistic regression
 
-<table>
-  <tr>
-    <td>
+<div style="display: flex; align-items: center; justify-content: space-around;">
+    <div style="flex: 1.2;">
       <ul>
         <li>Let $p$ be the probability of binary outcome $y$:
         $$\log\left( \frac{p}{1-p} \right) = \beta x + \beta_0 + \epsilon$$</li>
@@ -177,59 +214,57 @@ $$L(\beta, \beta_0) =  \sum_i (y_i - (\beta x_i + \beta_0))^2 $$
         <li>The ratio $\frac{p}{1-p}$ is known as the <i>odds</i>.</li>
         <li>Hence, the logistic regression is a linear model of the log odds.</li>
       </ul>
-    </td>
-    <td width="50%">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Exam_pass_logistic_curve.jpeg" width="500px"/>
+    </div>
+    <div style="flex: 1;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Exam_pass_logistic_curve.svg" width="500px"/>
       <small>
-      Image source: <a href="https://commons.wikimedia.org/wiki/File:Exam_pass_logistic_curve.jpeg">Wikimedia Commons</a>.
+      Image source: Canley, <a href="https://commons.wikimedia.org/wiki/File:Exam_pass_logistic_curve.svg">Wikimedia Commons</a> (CC-BY-SA 4.0).
       </small>
-    </td>
-  </tr>
-</table>
+    </div>
+</div>
 
 ---
 
+### Logistic regression
 # Interpreting logistic regressions
 
 * The estimate for the effect $\beta$ of an independent variable $x$ is expressed as an *odds ratio*:
-<img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/451dc30a46a3fd5beb6c48b9de8bed20a8b7f0d3" width="600px"/>
+$$\text{OR} = \frac{\text{odds}(x+1)}{\text{odds}(x)} = \frac{\frac{p(x+1)}{1-p(x+1)}}{\frac{p(x)}{1-p(x)}} = \frac{e^{\beta_0+\beta_1(x+1)}}{e^{\beta_0+\beta_1 x}} = e^{\beta_1}$$
 
-* Thus, $\beta$ is the expected change in the log odds ratio for every unit increase in $x$.
-  * Note, $e^0=1$ indicates no expected change.
+* $\beta$ is the expected change in the log odds ratio for every unit increase in $x$; $\beta=0$ means no expected change ($e^0=1$).
+  * *e.g.*, a unit increase in $\log_{10}$ viral load increased the log odds by 0.7.
 
-<small><small>
-Image credit: Wikipedia, <a href="https://en.wikipedia.org/wiki/Logistic_regression#Logistic_function,_odds,_odds_ratio,_and_logit">Logistic regression</a>
-</small></small>
+* A [multiple](https://en.wikipedia.org/wiki/Multiple_linear_regression) logistic regression has more than one predictor variable, and their effects ($\beta_1, \beta_2, \ldots$) are reported as *adjusted* odds ratios.
 
 ---
 
-<img src="/img/nihms-1059399-f3.svg" height="500px"/>
+### Logistic regression
+<img src="/img/nihms-1059399-f3.svg" height="550px"/>
 
-
-<small><small>
+<small>
 Image credit: M Ragonnet-Cronin <i>et al.</i> (2019) <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6887514/">HIV Transmission Networks Among Transgender Women in Los Angeles County: network analysis of surveillance data</a>. Lancet HIV 6: e164-e172.
-</small></small>
+</small>
 
 ---
 
 # Problems with interpreting clusters
 
 * We are implicitly assuming that being "in a cluster" means that an individual belongs to a risk group with a higher transmission rate.
-  * Significant effects on log odds can identify risk factors, *e.g.*, age.
+  * Significant effects on log odds can identify risk factors, *e.g.*, drug use.
 * Clusters can also result from sampling biases.
   * *e.g.*, Clusters can arise when sequences were collected soon after infection.
-
-<img src="/img/MMPP2.svg" height="200px"/>
+<img src="/img/MMPP2.svg" height="250px"/>
 
 ---
 
-# Ethical and legal issues
+### Sampling biases
+Standard clustering methods preferentially label groups with higher sampling rates, not higher transmission rates
 
-* Genetic clusters have been used as molecular forensic evidence in HIV transmission cases.
-  * HIV transmission is criminalized in many countries - in Canada, people can be charged with aggravated sexual assault.
-* Having genetically similar infections can be consistent with direct transmission, but it is not sufficient  ([Bernard *et al.* (2017)](https://onlinelibrary.wiley.com/doi/full/10.1111/j.1468-1293.2007.00486.x)).
-* We are responsible for preventing data and methods from being misused.
-  * More about this in ethics lecture!
+![](/img/ROC.svg)
+
+<small>
+Source: Poon AF. Impacts and shortcomings of genetic clustering methods for infectious disease outbreaks. Virus Evolution. 2016 Jul;2(2):vew031
+</small>
 
 ---
 
@@ -240,6 +275,6 @@ Image credit: M Ragonnet-Cronin <i>et al.</i> (2019) <a href="https://www.ncbi.n
 * A genetic cluster of infections may be related by recent, rapid transmission events.
 * Genetic clusters are often identified as connected components in a network (graph).
 * Assuming that clusters mean higher transmission rates, many studies use logistic regression to look for risk factors associated with clusters.
-* Genetic clusters have also been used as forensic evidence in criminal HIV transmission cases.
+* Clusters can be shaped more by variation in sampling rates than variation in transmission rates.
 
 </section>
