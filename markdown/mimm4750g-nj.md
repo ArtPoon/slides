@@ -50,15 +50,73 @@
 
 * Unweighted Pair Group Method with Arithmetic mean
 * Every sequence starts out as a cluster of one ($n_{\scriptsize X}=1$).
-   1. Join clusters $X$, $Y$ with minimum distance:
+   1. Join clusters $X$, $Y$ with the shortest mean distance:
    `$$d(X,Y)=\sum_{x\in X} \sum_{y\in Y} d(x,y) / (n_X n_Y)$$`
-   2. Replace $X$ and $Y$ with cluster $X\cup Y$, where:
+   2. Replace $X$ and $Y$ with cluster $X\cup Y$ and determine its distance every other cluster:
    `$$d(X\cup Y, Z) = \frac{n_{\scriptsize X} d(X,Z) + n_{\scriptsize Y} d(Y,Z)} {n_{\scriptsize X} + n_{\scriptsize Y}}$$`
    3. Go to step 1 until only one cluster remains (the root).
 
 ---
 
-# UPGMA
+### UPGMA
+An example from Nei's (1987) *Molecular Evolutionary Genetics*:
+
+<div style="display: flex; align-items: center; justify-content: space-around; font-weight: 500; font-size: 18pt;">
+  <div style="flex: 1;">
+    <table>
+      <thead>
+      <tr><th></th><th>H</th><th>C</th><th>G</th><th>O</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>H</td><td>0</td><td>8.8</td><td>10.3</td><td>16.0</td></tr>
+      <tr><td>C</td><td>8.8</td><td>0</td><td>10.6</td><td>17.0</td></tr>
+      <tr><td>G</td><td>10.3</td><td>10.6</td><td>0</td><td>16.6</td></tr>
+      <tr><td>O</td><td>16.0</td><td>17.0</td><td>16.6</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <ol>
+    <li>Shortest distance is $d(H,C)=8.8$.<br/>
+    Branch length from H or C to HC is $8.8/2=4.4$</li>
+    <li>Update distances:<br/>
+    $d(HC,G) = \frac{10.3+10.6}{1+1}\approx 10.4$ <br/>
+    $d(HC,O) = \frac{16+17}{1+1}=16.5$</li>
+    </ol>
+  </div>
+  <div style="flex: 1;">
+    <table>
+      <thead>
+      <tr><th></th><th>HC</th><th>G</th><th>O</th></tr>
+      </thead>
+      <tbody>
+      <tr><td>HC</td><td>0</td><td>10.4</td><td>16.5</td></tr>
+      <tr><td>G</td><td>10.4</td><td>0</td><td>16.6</td></tr>
+      <tr><td>O</td><td>16.5</td><td>16.6</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <ol start=3>
+    <li>Shortest distance is $d(HC,G)=10.4$.<br/><br/>
+    Branch length from G to HCG is $10.4/2=5.2$<br/><br/>
+    Branch length from HC to HCG is $5.2-4.4=0.8$.
+    </li>
+    </ol>
+  </div>
+  <div style="flex: 1;">
+    <ol start=4>
+    <li>Update distance:<br/>
+    $d(HCG,O)=\frac{2(16.5)+1(16.6)}{2+1}\approx 16.53$</li>
+    <li>Branch length from O to HCGO is $16.53/2 \approx 8.27$<br/><br/>
+    Length from HCG to HCGO is $8.27-5.2=3.07$.
+    </li>
+    <li>Draw the tree:
+    <img src="/img/upgma.svg"></li>
+    </ol>
+  </div>
+</div>
+
+---
+
+### UPGMA
+# Pros and cons of UPGMA
 
 * UPGMA produces rooted trees that are ultrametric.
   * Every tip is the same distance from the root.
