@@ -40,12 +40,24 @@
 * Clusters are often visualized as networks ([graphs](https://en.wikipedia.org/wiki/Network_theory))
   * Each node represents a sequence (infection).
   * Nodes are connected by [edges](https://en.wikipedia.org/wiki/Glossary_of_graph_theory_terms#edge) to indicate their distance is below threshold.
+  * Edges are usually *undirected* because genetic distances are symmetric.
+  * Edge lengths often do not represent anything, but the graph layout algorithm may try to make lengths proportional to genetic distance.
+
+---
+
+# Anatomy of a graph
+
+* A *subgraph* is any subset of nodes ([vertices](https://en.wikipedia.org/wiki/Glossary_of_graph_theory#vertex)) and their edges in the graph.
+* A *connected component* is a subgraph in which every pair of nodes is connected by some [path](https://en.wikipedia.org/wiki/Glossary_of_graph_theory#path).
+  * Generally, connected components &mdash; not subgraphs &mdash; are interpreted as genetic clusters.
+<img width="450px" src="/img/connected-components.png"/>
 
 ---
 
 <table>
   <tr>
   <td style="vertical-align: middle; font-size: 20pt;">
+  <h3>Anatomy of a graph</h3>
   <h1>Tuberculosis</h1>
   <ul>
     <li>TB is one of top 10 causes of death worldwide</li>
@@ -63,21 +75,9 @@
 
 ---
 
-<small>
-Clusters of people living with HIV in British Columbia.  Red/orange = Strong, weak HIV-1 drug resistance.  Grey = deceased.  Circle size &propto; viral load.
-</small>
-<img src="/img/crop-graph.png" height="500px"/>
-
----
-
-# Anatomy of a graph
-
-* A *subgraph* is any subset of nodes ([vertices](https://en.wikipedia.org/wiki/Glossary_of_graph_theory#vertex)) and their edges in the graph.
-* A *connected component* is a subgraph in which every pair of nodes is connected by some [path](https://en.wikipedia.org/wiki/Glossary_of_graph_theory#path).
-  * Generally, connected components &mdash; not subgraphs &mdash; are interpreted as genetic clusters.
-
-<img width="400px" src="/img/connected-components.png"/>
-
+<h3>Anatomy of a graph</h3>
+<div style="font-weight: 500; font-size: 18pt; margin-top: -1ex;">Anonymized cluster of people living with HIV in British Columbia.</div>
+<img src="/img/cluster0.png" height="550px"/>
 
 ---
 
@@ -103,7 +103,7 @@ Clusters of people living with HIV in British Columbia.  Red/orange = Strong, we
 ---
 
 <section data-state="tn93-slide">
-  <br/>
+  <h3>Pairwise clustering</h3>
   <div id="tn93" class="fig-container"
        data-fig-id="fig-tn93"
        data-file="/include/clustering.html"
@@ -114,22 +114,20 @@ Clusters of people living with HIV in British Columbia.  Red/orange = Strong, we
 ---
 
 ### Pairwise clustering
-# Following convention
+# Thresholds based on convention
 
-* Typical thresholds for TN93 distances range from 0.005 (US CDC) to 0.02.
-  * Remember, TN93 is a genetic distance measured in *expected numbers of nucleotide substitutions per site*.
-* TN93 program defaults to 0.015 (often expressed as 1.5%).
-  * 1.5% was identified by [Aldous *et al.* (2012)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3529609/) as a "standard" threshold used in previous work.
+* Typical thresholds for TN93 distances range from 0.005 (US CDC) to 0.02 expected substitutions per site.
+* TN93 program defaults to 0.015 (1.5%), citing <a href="https://academic.oup.com/cid/article-abstract/55/8/1135/340833">earlier studies</a>.
 
 <div style="display: flex; align-items: center; justify-content: space-around;">
   <div style="flex: 1;">
-  <img width="300px" src="https://journals.plos.org/plospathogens/article/figure/image?size=large&id=info:doi/10.1371/journal.ppat.1006000.g001"/>
+  <img width="400px" src="https://journals.plos.org/plospathogens/article/figure/image?size=large&id=info:doi/10.1371/journal.ppat.1006000.g001"/>
   </div>
   <div style="flex: 1; font-weight: 500; font-size: 16pt;">
-  Distribution of TN93 distances between potential transmission pairs (blue) and random sequences (red).
-  <small>
+  Distribution of TN93 distances between potential transmission pairs (blue) and random sequences (red), illustrating the separation of groups at 0.02.
+  <div style="font-size: 12pt; margin-top: 1em;">
   Image source: Wertheim <i>et al.</i> (2017) <a href="https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1006000">Social and Genetic Networks of HIV-1 Transmission in New York City.</a>  PLOS Pathogens.
-  </small>
+  </div>
   </div>
 </div>
 
@@ -140,14 +138,18 @@ Clusters of people living with HIV in British Columbia.  Red/orange = Strong, we
 ### Pairwise clustering
 # Concentrated vs. generalized epidemics
 
-* "Standard" thresholds for TN93 were developed in the context of concentrated epidemics, where transmission occurs mostly in defined risk groups.
-  * When applied to generalized epidemics, *e.g.*, HIV-1 in sub-Saharan Africa, we tend to see less clustering at those thresholds.
+* "Standard" thresholds for TN93 were developed in the context of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4228373/">concentrated epidemics</a>, where transmission occurs mostly in defined risk groups.
+  * When applied to generalized epidemics (>1% prevalence), we tend to see less clustering at those thresholds because sampled infections are less likely to be closely related.
 
-<img width="500px" src="/img/jiaa276.png"/>
-
-<small>
-Image source: <a href="https://academic.oup.com/jid/article/222/10/1670/5850911">Novitsky <i>et al.</i> (2020)</a> J Infect Dis 222(10): 1670-1680.
-</small>
+<div style="display: flex; align-items: center; justify-content: space-around;">
+  <div style="flex: 1;">
+  <img width="500px" src="/img/jiaa276.png"/>
+  </div>
+  <div style="flex: 1; font-weight: 500; font-size: 16pt;">
+  Distribution of TN93 distances for HIV-1 in Botswana, where HIV-1 prevalence in the adult population is <a href="https://www.unicef.org/botswana/hiv">nearly 21%</a>.<br/><br/>
+  Source: <a href="https://academic.oup.com/jid/article/222/10/1670/5850911">Novitsky <i>et al.</i> (2020)</a> J Infect Dis 222(10): 1670-1680.
+  </div>
+</div>
 
 ---
 
@@ -172,14 +174,23 @@ Image source: <a href="https://academic.oup.com/jid/article/222/10/1670/5850911"
 
 ---
 
-### Tree-based clustering
-# Subtree clustering
-
-* A cluster can be the largest subtree where the mean or maximum branch length stays below some threshold.
-  * A subtree is generally a [monophyletic group](https://en.wikipedia.org/wiki/Monophyly) (an ancestor and all of its descendants).
-
-<img src="/img/clustering-clip.png" width="300px">
-
+<div style="display: flex; align-items: center; justify-content: space-around;">
+  <div style="flex: 2.5;">
+  <h3>Tree-based clustering</h3>
+  <h1>Subtree clustering</h1>
+  <ul>
+  <li>A cluster can be the largest subtree where the mean or maximum branch length stays below some threshold.</li>
+  <li>A subtree is generally a <a href="https://en.wikipedia.org/wiki/Monophyly">monophyletic group</a> comprising an ancestral node and all of its descendants.</li>
+  <li>A subtree cluster may also be selected by the support value of its rooting branch.</li>
+    <ul>
+    <li>Branch support is the probability (given the data) of a branch that induces a specific partition of tips.</li>
+    </ul>
+  <ul>
+  </div>
+  <div style="flex: 1;">
+  <img src="/img/rtree.svg" width="300px">
+  </div>
+</div>
 
 ---
 
